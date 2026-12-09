@@ -2,25 +2,7 @@
 
 Gruppe Lindner, Handler, Schober - 5BHETs, Praesentation am 16.12.
 
-## Dateien
-
-```
-main.tex                  Hauptdatei (report, a4paper, twoside, 12pt)
-praeambel.tex             alle Pakete und Einstellungen, kommentiert
-kapitel/abbildungen.tex   Kapitel 1: Bilder einbinden, Platzierung, Teilbilder
-kapitel/tabellen.tex      Kapitel 2: tabular, booktabs, multirow, longtable
-kapitel/code.tex          Kapitel 3: listings, lstinputlisting, Optionen
-kapitel/minipages.tex     Kapitel 4: Text/Bild/Code/Tabelle nebeneinander
-bilder/*.png              drei Beispielbilder
-code/regelung.c           C-Beispiel, wird mit lstinputlisting eingebunden
-code/auswertung.py        Python-Beispiel, nur Zeilen 4-10 eingebunden
-```
-
-## Kompilieren
-
-Overleaf: Ordner als ZIP hochladen, `main.tex` als Hauptdatei setzen, Compiler
-pdfLaTeX. Fertig.
-
+## Datelede
 Lokal (VS Code mit LaTeX Workshop oder Terminal):
 
 ```

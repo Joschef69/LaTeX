@@ -1,0 +1,102 @@
+\chapter{Quellcode einbinden}
+\label{kap:code}
+
+\section{Welche Moeglichkeiten es gibt}
+
+Fuer Quellcode gibt es drei Varianten:
+\begin{description}
+  \item[\texttt{verbatim}] gibt Text unveraendert aus, kann aber kein
+    Syntax-Highlighting und keine Beschriftung.
+  \item[\texttt{listings}] ist der Standard fuer Diplomarbeiten:
+    Syntax-Highlighting, Zeilennummern, Rahmen, Beschriftung,
+    Querverweis und das Einbinden externer Dateien.
+  \item[\texttt{minted}] ist optisch etwas schoener, braucht aber
+    Python mit Pygments und den Compilerschalter
+    \texttt{-shell-escape}. Auf fremden Rechnern und in Overleaf macht
+    das oft Probleme, daher hier \texttt{listings}.
+\end{description}
+
+Die komplette Konfiguration steht einmalig in der Praeambel
+(\verb|\lstdefinestyle| und \verb|\lstset|). Damit sieht jedes Listing
+im ganzen Dokument gleich aus.
+
+\section{Code direkt im Dokument}
+
+Kurze Ausschnitte schreibt man direkt in die Umgebung
+\texttt{lstlisting}. Sprache, Beschriftung und Label werden als
+Optionen uebergeben.
+
+\begin{lstlisting}[language=C, caption={Begrenzung des I-Anteils im
+    Regler (Anti-Windup)}, label={lst:antiwindup}]
+integral += e * T_A;
+
+if (integral >  100.0f) integral =  100.0f;
+if (integral < -100.0f) integral = -100.0f;
+\end{lstlisting}
+
+\Cref{lst:antiwindup} zeigt die drei entscheidenden Zeilen. Sehr kurze
+Ausdruecke im Fliesstext schreibt man mit \verb|\lstinline|, zum
+Beispiel die Variable \lstinline[language=C]|integral| oder den
+Funktionsaufruf \lstinline[language=C]|pi_regler(soll, ist)|.
+
+\section{Code aus einer externen Datei}
+
+Fuer laengeren Code wird die Quelldatei direkt eingebunden. Vorteil:
+Der Code wird nur an einer Stelle gepflegt, die Arbeit bleibt immer
+aktuell und man kann die Datei tatsaechlich kompilieren und testen.
+
+\lstinputlisting[
+  language=C,
+  caption={Vollstaendiger PI-Regler, eingebunden aus
+           \texttt{code/regelung.c}},
+  label={lst:regelung}
+]{code/regelung.c}
+
+Der Befehl dazu lautet:
+
+\begin{verbatim}
+\lstinputlisting[
+  language=C,
+  caption={...},
+  label={lst:regelung}
+]{code/regelung.c}
+\end{verbatim}
+
+Oft braucht man nur einen Teil einer Datei. Dafuer gibt es
+\texttt{firstline} und \texttt{lastline}:
+
+\lstinputlisting[
+  language=Python,
+  firstline=4, lastline=10,
+  caption={Ausschnitt aus \texttt{code/auswertung.py},
+           Zeilen 4 bis 10},
+  label={lst:auswertung}
+]{code/auswertung.py}
+
+\Cref{lst:regelung} und \cref{lst:auswertung} stehen beide im
+Quellcodeverzeichnis, das mit \verb|\lstlistoflistings| erzeugt wird.
+
+\section{Nuetzliche Optionen}
+
+\begin{itemize}
+  \item \texttt{language=C} -- Sprache fuer das Highlighting
+        (C, C++, Python, VHDL, Matlab, bash, \dots)
+  \item \texttt{numbers=left} -- Zeilennummern links
+  \item \texttt{firstnumber=100} -- Nummerierung bei 100 beginnen
+  \item \texttt{breaklines=true} -- lange Zeilen umbrechen
+  \item \texttt{frame=single} -- Rahmen
+  \item \texttt{escapeinside=\{(*\}\{*)\}} -- \LaTeX{} im Code erlauben,
+        etwa fuer Fussnoten oder Formeln
+  \item \texttt{morekeywords=\{uint8\_t,DWORD\}} -- eigene
+        Schluesselwoerter ergaenzen
+\end{itemize}
+
+Zwei Stolperfallen:
+\begin{enumerate}
+  \item Umlaute im Code brauchen \texttt{extendedchars=true} und die
+        \texttt{literate}-Liste aus der Praeambel, sonst verschwinden
+        sie oder es gibt eine Fehlermeldung.
+  \item Tabulatoren im Originalcode wirken je nach Editor
+        unterschiedlich breit. Mit \texttt{tabsize=4} ist das Ergebnis
+        im PDF immer gleich.
+\end{enumerate}

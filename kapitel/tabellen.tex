@@ -1,0 +1,107 @@
+\chapter{Tabellen einbinden}
+\label{kap:tabellen}
+
+\section{Grundprinzip}
+
+Eine Tabelle besteht aus zwei Teilen:
+\begin{itemize}
+  \item \texttt{table} -- das Gleitobjekt mit Beschriftung und Label
+  \item \texttt{tabular} -- der eigentliche Inhalt mit Spalten und Zeilen
+\end{itemize}
+
+Bei Tabellen steht die Beschriftung \emph{oberhalb} der Tabelle, bei
+Abbildungen darunter. Das ist Konvention und wird in der Diplomarbeit
+durchgehend gleich gemacht.
+
+Im \texttt{tabular} gilt:
+\verb|&| trennt die Spalten, \verb|\\| beendet eine Zeile. Die
+Spaltendefinition legt die Ausrichtung fest: \texttt{l} linksbuendig,
+\texttt{c} zentriert, \texttt{r} rechtsbuendig,
+\texttt{p\{3cm\}} ein Absatz mit fester Breite und Umbruch,
+\texttt{S} eine Zahlenspalte am Dezimaltrennzeichen ausgerichtet
+(Paket \texttt{siunitx}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Technische Daten der Vorschubachsen}
+  \label{tab:achsdaten}
+  \begin{tabular}{l S[table-format=3.1] S[table-format=2.1] l}
+    \toprule
+    Achse & {Weg in mm} & {Vorschub in m/min} & Antrieb \\
+    \midrule
+    X & 800.0 & 12.0 & Nema 23 \\
+    Y & 600.0 & 12.0 & Nema 23 \\
+    Z & 150.0 &  6.5 & Nema 17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Linien kommen aus dem Paket \texttt{booktabs}:
+\verb|\toprule| oben, \verb|\midrule| unter dem Kopf,
+\verb|\bottomrule| unten. Senkrechte Linien und doppelte Striche
+werden bewusst nicht verwendet, das ist im Buchsatz ueblich und
+deutlich besser lesbar. \Cref{tab:achsdaten} ist so aufgebaut.
+
+\section{Verbundene Zellen und Umbruch im Text}
+
+Der Befehl \verb|\multicolumn| fasst mehrere Spalten zusammen,
+\verb|\multirow| mehrere Zeilen. Eine \texttt{p}-Spalte
+bricht langen Text automatisch um.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Bauteilliste mit verbundenen Zellen]%
+          {Bauteilliste; die Spalte Bemerkung ist als
+           \texttt{p}-Spalte mit automatischem Zeilenumbruch definiert}
+  \label{tab:bauteile}
+  \begin{tabular}{l l r p{5cm}}
+    \toprule
+    \multicolumn{2}{l}{Baugruppe} & {Preis in Euro} & Bemerkung \\
+    \midrule
+    \multirow{2}{*}{Antrieb} & Schrittmotor & 42.90 &
+      Vier Stueck, inklusive Kupplung und Befestigungswinkel \\
+                             & Treiber      & 18.50 &
+      Mikroschritt einstellbar \\
+    \midrule
+    Spindel & ER11 & 89.00 & Mit Drehzahlregelung \\
+    \midrule
+    \multicolumn{2}{l}{Summe} & 150.40 & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:bauteile} zeigt beide Varianten in einer Tabelle.
+
+\section{Lange und breite Tabellen}
+
+Passt eine Tabelle nicht auf eine Seite, verwendet man
+\texttt{longtable} statt \texttt{tabular}. Diese Umgebung ist kein
+Gleitobjekt, Beschriftung und Label stehen direkt in der Tabelle:
+
+\begin{verbatim}
+\begin{longtable}{l r}
+  \caption{Messreihe ueber mehrere Seiten}
+  \label{tab:messreihe} \\
+  \toprule
+  Messpunkt & Wert \\ \midrule
+  \endfirsthead    % Kopf auf der ersten Seite
+  \toprule
+  Messpunkt & Wert \\ \midrule
+  \endhead         % Kopf auf den Folgeseiten
+  1 & 12.4 \\
+  ...
+  \bottomrule
+\end{longtable}
+\end{verbatim}
+
+Ist eine Tabelle zu breit, hilft \verb|\small| oder
+\verb|\footnotesize| vor dem \texttt{tabular}, eine Drehung mit
+\verb|\begin{landscape}| (Paket \texttt{pdflscape}) oder das
+Aufteilen in zwei Tabellen.
+
+\section{Tabellenverzeichnis}
+
+Wie bei den Abbildungen erzeugt jedes \verb|\caption| einen Eintrag,
+hier im Tabellenverzeichnis (\verb|\listoftables|). Bei
+\cref{tab:bauteile} ist der Kurztitel in eckigen Klammern verwendet
+worden, im Verzeichnis steht also nur die kurze Fassung.

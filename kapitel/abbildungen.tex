@@ -1,0 +1,102 @@
+\chapter{Abbildungen einbinden}
+\label{kap:abbildungen}
+
+\section{Grundprinzip}
+
+Ein Bild wird mit \verb|\includegraphics| geladen. Damit es eine
+Beschriftung und eine Nummer bekommt, steckt man es in die Umgebung
+\texttt{figure}. Diese Umgebung ist ein sogenanntes Gleitobjekt
+(Float): \LaTeX{} verschiebt das Bild an die naechste passende Stelle,
+damit keine halbleeren Seiten entstehen.
+
+Der Ablauf ist immer gleich:
+\begin{enumerate}
+  \item \verb|\begin{figure}[htbp]| -- Platzierungswunsch angeben
+  \item \verb|\centering| -- Bild horizontal zentrieren
+  \item \verb|\includegraphics[...]{datei}| -- Bild laden und skalieren
+  \item \verb|\caption{...}| -- Beschriftung (kommt bei Bildern darunter)
+  \item \verb|\label{abb:...}| -- Marke fuer den Querverweis
+\end{enumerate}
+
+Wichtig: Das \verb|\label| muss \emph{nach} dem \verb|\caption| stehen,
+sonst verweist \verb|\ref| auf die falsche Nummer.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{sprungantwort.png}
+  \caption{Sprungantwort der Achsregelung bei einem Positionssprung von
+           \SI{25}{\milli\metre}}
+  \label{abb:sprungantwort}
+\end{figure}
+
+\Cref{abb:sprungantwort} zeigt die Sprungantwort. Dieser Satz enthaelt
+den Querverweis -- geschrieben als \verb|\Cref{abb:sprungantwort}|.
+Alternativ funktionieren \verb|\ref{...}| (nur die Nummer) oder
+\verb|\autoref{...}|.
+
+\section{Platzierung und Skalierung}
+
+Die Buchstaben in \verb|[htbp]| sind Wuensche an \LaTeX:
+\begin{itemize}
+  \item \texttt{h} (here) -- moeglichst an dieser Stelle
+  \item \texttt{t} (top) -- oben auf einer Seite
+  \item \texttt{b} (bottom) -- unten auf einer Seite
+  \item \texttt{p} (page) -- auf eine eigene Gleitobjektseite
+  \item \texttt{H} -- erzwingt die Stelle exakt (Paket \texttt{float})
+\end{itemize}
+
+Fuer die Groesse wird fast immer relativ zur Textbreite skaliert, weil
+das Ergebnis dann unabhaengig von der Bildauflösung passt:
+
+\begin{verbatim}
+% 75 Prozent der Textbreite
+\includegraphics[width=0.75\textwidth]{bild.png}
+% feste Hoehe
+\includegraphics[height=6cm]{bild.png}
+% um 90 Grad gedreht
+\includegraphics[width=8cm,angle=90]{bild.png}
+\end{verbatim}
+
+Mit \verb|\graphicspath{{bilder/}}| in der Praeambel reicht der reine
+Dateiname. Sinnvolle Formate sind PDF und PNG; bei Fotos JPG. Keine
+Leerzeichen und keine Umlaute in Dateinamen verwenden.
+
+\section{Mehrere Teilbilder}
+
+Gehoeren zwei Bilder inhaltlich zusammen, bekommen sie mit dem Paket
+\texttt{subcaption} eine gemeinsame Nummer und zusaetzlich die
+Teilnummern (a), (b). Jedes Teilbild kann einzeln referenziert werden.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sprungantwort.png}
+    \caption{Regelverhalten}
+    \label{abb:teil-regelung}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{kosten.png}
+    \caption{Kostenverteilung}
+    \label{abb:teil-kosten}
+  \end{subfigure}
+  \caption{Zwei Teilbilder in einer Abbildung}
+  \label{abb:teilbilder}
+\end{figure}
+
+In \cref{abb:teilbilder} sind beide Diagramme zusammengefasst,
+\cref{abb:teil-kosten} zeigt dabei nur die Kosten.
+
+\section{Was im Abbildungsverzeichnis landet}
+
+Jedes \verb|\caption| erzeugt einen Eintrag im Abbildungsverzeichnis
+(\verb|\listoffigures|). Ist die Beschriftung lang, kann man einen
+kurzen Eintrag fuer das Verzeichnis mitgeben:
+
+\begin{verbatim}
+\caption[Kurzform fuer das Verzeichnis]{Sehr lange
+   Beschriftung mit allen Details, die unter dem
+   Bild stehen soll.}
+\end{verbatim}

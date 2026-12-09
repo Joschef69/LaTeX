@@ -1,0 +1,33 @@
+% ============================================================
+%  Beispieldokument: Code, Abbildungen und Tabellen einbinden,
+%  Minipages mit Text/Code/Abbildungen - jeweils mit Referenz
+%
+%  Gruppe: Lindner, Handler, Schober
+%  5BHETs, Diplomarbeits-Vorbereitung LaTeX, Dezember 2026
+%
+%  Kompilieren: zweimal pdflatex ausfuehren, damit alle
+%  Querverweise und Verzeichnisse stimmen.
+% ============================================================
+
+\documentclass[a4paper,twoside,12pt]{report}
+
+\input{praeambel}   % laedt alle Pakete und Einstellungen
+
+\begin{document}
+
+\title{Code, Abbildungen und Tabellen in \LaTeX}
+\author{Lindner, Handler, Schober}
+\date{\today}
+\maketitle
+
+\tableofcontents
+\listoffigures          % Abbildungsverzeichnis
+\listoftables           % Tabellenverzeichnis
+\lstlistoflistings      % Quellcodeverzeichnis
+
+\include{kapitel/abbildungen}
+\include{kapitel/tabellen}
+\include{kapitel/code}
+\include{kapitel/minipages}
+
+\end{document}

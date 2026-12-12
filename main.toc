@@ -1,0 +1,23 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {chapter}{\numberline {1}Abbildungen einbinden}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Grundprinzip}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Platzierung und Skalierung}{6}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Mehrere Teilbilder}{7}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Was im Abbildungsverzeichnis landet}{8}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Tabellen einbinden}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Grundprinzip}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Verbundene Zellen und Umbruch im Text}{10}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Lange und breite Tabellen}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Tabellenverzeichnis}{11}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Quellcode einbinden}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Welche Moeglichkeiten es gibt}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Code direkt im Dokument}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Code aus einer externen Datei}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Nuetzliche Optionen}{14}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Minipages}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Wozu Minipages}{15}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Text und Abbildung nebeneinander}{15}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Zwei Abbildungen mit eigenen Nummern}{16}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Code und Abbildung nebeneinander}{16}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Tabelle und Text nebeneinander}{17}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Zusammenfassung}{17}{section.4.6}%

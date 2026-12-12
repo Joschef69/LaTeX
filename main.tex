@@ -1,17 +1,94 @@
-% ============================================================
+% =====================================================================
 %  Beispieldokument: Code, Abbildungen und Tabellen einbinden,
 %  Minipages mit Text/Code/Abbildungen - jeweils mit Referenz
 %
 %  Gruppe: Lindner, Handler, Schober
 %  5BHETs, Diplomarbeits-Vorbereitung LaTeX, Dezember 2026
 %
-%  Kompilieren: zweimal pdflatex ausfuehren, damit alle
-%  Querverweise und Verzeichnisse stimmen.
-% ============================================================
+%  Kompilieren: zweimal pdflatex ausführen, damit alle
+%  Querverweise stimmen.
+%
+%  Die Pakete sind so eingestellt wie in Packages/Pakete.sty des
+%  Vorlagenprojekts, damit der Block oben später dort hineinpasst.
+% =====================================================================
 
 \documentclass[a4paper,twoside,12pt]{report}
 
-\input{praeambel}   % laedt alle Pakete und Einstellungen
+% ---------------------------------------------------------------------
+%  Sprache, Schrift, Zeichensatz
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}            % richtige Trennung von Umlauten
+\usepackage[utf8]{inputenc}         % Umlaute direkt eintippen (ä, ö, ü, ß)
+\usepackage[english,ngerman]{babel} % letzte Sprache = Hauptsprache
+\usepackage{lmodern}                % schöne, skalierbare Schrift
+\usepackage{csquotes}               % \enquote{...} -> „deutsche Anführungszeichen“
+
+% ---------------------------------------------------------------------
+%  Seitenlayout            (Gliederung; hier nur, damit das Beispiel
+%                           genauso aussieht wie das Gesamtdokument)
+% ---------------------------------------------------------------------
+\usepackage[a4paper, text={150mm,240mm}, bindingoffset=1cm]{geometry}
+\setlength{\parindent}{0pt}         % keine Einrückung nach Absatz
+\setlength{\parskip}{0.5em}         % stattdessen kleiner Abstand
+\setlength{\emergencystretch}{3em}  % verhindert zu lange Zeilen
+
+% ---------------------------------------------------------------------
+%  Abbildungen                                    (Code/Abb./Tabellen)
+% ---------------------------------------------------------------------
+\usepackage{graphicx}               % \includegraphics
+\graphicspath{{bilder/}}            % hier sucht LaTeX nach Bildern
+\usepackage{float}                  % Platzierung [H] = genau hier
+\usepackage{caption}                % \captionof{figure}{...} in minipages
+\usepackage{subcaption}             % subfigure: mehrere Bilder nebeneinander
+
+% ---------------------------------------------------------------------
+%  Tabellen                                       (Code/Abb./Tabellen)
+% ---------------------------------------------------------------------
+\usepackage{array}
+\usepackage{tabularx}               % Spalte X = automatische Breite
+\usepackage{booktabs}               % \toprule \midrule \bottomrule
+\usepackage{multirow}               % Zellen über mehrere Zeilen
+\usepackage[table]{xcolor}          % Farben, \rowcolor in Tabellen
+
+% ---------------------------------------------------------------------
+%  Quellcode                                      (Code/Abb./Tabellen)
+% ---------------------------------------------------------------------
+\usepackage{listings}
+\definecolor{codegrau}{rgb}{0.5,0.5,0.5}
+\definecolor{codegruen}{rgb}{0,0.55,0}
+\definecolor{codelila}{rgb}{0.58,0,0.82}
+\definecolor{hintergrundcode}{rgb}{0.96,0.96,0.94}  % Beige: fertiger Code
+\definecolor{hintergrundtex}{rgb}{0.90,0.94,0.99}   % Blau:  LaTeX-Quelltext
+\lstset{
+  frame=tb, backgroundcolor=\color{hintergrundcode},
+  basicstyle=\footnotesize\ttfamily, columns=flexible,
+  numbers=left, numberstyle=\tiny\color{codegrau},
+  keywordstyle=\color{magenta}, commentstyle=\color{codegruen},
+  stringstyle=\color{codelila}, showstringspaces=false,
+  breaklines=true, tabsize=4, captionpos=b,
+  % Marker im Quellcode, damit Ausschnitte nicht an Zeilennummern hängen
+  rangeprefix=/*\ , rangesuffix=\ */, includerangemarker=false,
+  % Umlaute in Code-Kommentaren (sonst Fehler mit pdflatex!)
+  literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1
+           {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1 {µ}{{$\mu$}}1
+}
+
+% Eigene Umgebung für LaTeX-Quelltext. Sie verhält sich wie lstlisting,
+% heißt aber anders. Nur dadurch kann im Inhalt ein \end{lstlisting}
+% stehen, ohne den Block vorzeitig zu beenden. Der blaue Hintergrund
+% unterscheidet sie vom fertig gesetzten Code.
+\lstnewenvironment{texcode}
+  {\lstset{language={[LaTeX]TeX}, numbers=none,
+           backgroundcolor=\color{hintergrundtex},
+           basicstyle=\small\ttfamily}}
+  {}
+
+\renewcommand{\lstlistingname}{Code}
+
+% ---------------------------------------------------------------------
+%  Links im PDF -- IMMER als (fast) letztes Paket laden!
+% ---------------------------------------------------------------------
+\usepackage[hidelinks]{hyperref}    % klickbare Verweise, ohne rote Rahmen
 
 \begin{document}
 
@@ -20,14 +97,921 @@
 \date{\today}
 \maketitle
 
-\tableofcontents
-\listoffigures          % Abbildungsverzeichnis
-\listoftables           % Tabellenverzeichnis
-\lstlistoflistings      % Quellcodeverzeichnis
+\chapter{Abbildungen}
+\label{ch:Abbildungen}
 
-\include{kapitel/abbildungen}
-\include{kapitel/tabellen}
-\include{kapitel/code}
-\include{kapitel/minipages}
+\section{Grundgerüst}
+\label{sec:AbbGrundgeruest}
+
+Ein Bild kommt in die Umgebung \texttt{figure}, damit es eine Nummer
+und eine Beschriftung bekommt.
+
+\begin{texcode}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{sprungantwort.png}
+  \caption{Sprungantwort der Achsregelung}
+  \label{fig:Sprungantwort}
+\end{figure}
+
+Abbildung~\ref{fig:Sprungantwort} zeigt die Sprungantwort.
+\end{texcode}
+
+Was die einzelnen Zeilen machen:
+
+\begin{table}[H]
+  \centering
+  \caption{Die Befehle im Grundgerüst}
+  \label{tab:AbbBefehle}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Befehl & Wirkung \\
+    \midrule
+    \verb|[H]| & legt fest, wo die Abbildung landet, siehe
+      Abschnitt~\ref{sec:AbbPlatzierung} \\
+    \verb|\centering| & zentriert alles Folgende bis zum
+      \verb|\end{figure}|, also Bild und Beschriftung \\
+    \verb|\includegraphics| & lädt die Bilddatei und skaliert sie \\
+    \verb|\caption| & schreibt die Beschriftung und vergibt dabei die
+      Nummer \\
+    \verb|\label| & setzt eine Marke; \verb|\ref| holt deren Nummer,
+      \verb|\pageref| die Seitenzahl \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Und so sieht das Ergebnis aus:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\textwidth]{sprungantwort.png}
+  \caption{Sprungantwort der Achsregelung}
+  \label{fig:Sprungantwort}
+\end{figure}
+
+
+
+
+\section{Platzierung}
+\label{sec:AbbPlatzierung}
+
+Gemeint ist der Buchstabe in der eckigen Klammer direkt nach
+\verb|\begin{figure}|:
+
+\begin{texcode}
+\begin{figure}[H]
+\end{texcode}
+
+Er sagt, wo die Abbildung hin darf. Es sind Wünsche, keine Befehle:
+\LaTeX{} sucht sich die Stelle selbst, damit keine halbleeren Seiten
+entstehen. Dasselbe gilt für \verb|\begin{table}|.
+
+\begin{table}[H]
+  \centering
+  \caption{Platzierungsangaben für \texttt{figure} und \texttt{table}}
+  \label{tab:Platzierung}
+  \begin{tabularx}{\linewidth}{llX}
+    \toprule
+    Angabe & steht für & Bedeutung \\
+    \midrule
+    \texttt{h} & here   & möglichst an dieser Stelle im Text \\
+    \texttt{t} & top    & oben auf einer Seite \\
+    \texttt{b} & bottom & unten auf einer Seite \\
+    \texttt{p} & page   & auf eine eigene Seite nur mit Abbildungen \\
+    \texttt{H} & --     & genau hier, kein Verschieben erlaubt \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+Die Angaben \texttt{h}, \texttt{t}, \texttt{b} und \texttt{p} kennt
+\LaTeX{} von Haus aus. Das \texttt{H} dagegen gibt es nur, weil oben
+in der Datei die Zeile \verb|\usepackage{float}| steht. Dieses Paket
+erweitert \texttt{figure} und \texttt{table} um diese eine zusätzliche
+Angabe.
+\newpage
+
+\subsection{Der Unterschied in der Praxis}
+\label{sec:AbbPlatzierungDemo}
+
+Die beiden folgenden Bilder stehen im Quelltext unmittelbar
+hintereinander, nur die Angabe in der Klammer ist verschieden. Damit
+man sieht, wohin sie wandern, ist vor und nach ihnen je eine Zeile
+eingerahmt:
+
+\begin{texcode}
+\fbox{ERSTE ZEILE: steht im Quelltext VOR beiden Bildern}
+
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.3\textwidth]{schema.png}
+  \caption{Mit [H] gesetzt}
+  \label{fig:PlatzierungH}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.3\textwidth]{schema.png}
+  \caption{Mit [t] gesetzt}
+  \label{fig:PlatzierungT}
+\end{figure}
+
+\fbox{LETZTE ZEILE: steht im Quelltext NACH beiden Bildern}
+\end{texcode}
+
+\fbox{ERSTE ZEILE: steht im Quelltext VOR beiden Bildern}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.15\textwidth]{schema.png}
+  \caption{Mit \texttt{[H]} gesetzt}
+  \label{fig:PlatzierungH}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.15\textwidth]{schema.png}
+  \caption{Mit \texttt{[t]} gesetzt}
+  \label{fig:PlatzierungT}
+\end{figure}
+
+\fbox{LETZTE ZEILE: steht im Quelltext NACH beiden Bildern}
+
+Das Ergebnis: Abbildung~\ref{fig:PlatzierungH} mit \texttt{[H]}
+steht zwischen den beiden eingerahmten Zeilen, also genau dort, wo
+sie im Quelltext steht. Abbildung~\ref{fig:PlatzierungT} mit
+\texttt{[t]} steht nicht dort, sondern ganz oben auf
+Seite~\pageref{fig:PlatzierungT}, obwohl sie im Quelltext zwischen
+denselben beiden Zeilen steht. Die Nummern folgen trotzdem dem
+Quelltext.
+
+
+\section{Größe einstellen}
+\label{sec:AbbGroesse}
+
+Die Größe steht als Option im \verb|\includegraphics|.
+
+\begin{table}[H]
+  \centering
+  \caption{Möglichkeiten zur Skalierung}
+  \label{tab:Skalierung}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Angabe & Wirkung \\
+    \midrule
+    \verb|width=0.65\textwidth| & 65 Prozent der Textbreite,
+      passt sich dem Seitenlayout an \\
+    \verb|width=8cm| & feste Breite in Zentimetern \\
+    \verb|height=5cm| & feste Höhe \\
+    \verb|height=0.3\textheight| & 30 Prozent der Texthöhe,
+      praktisch bei hochformatigen Bildern \\
+    \verb|scale=0.5| & halbe Originalgröße der Datei \\
+    \verb|angle=90| & um 90 Grad gedreht \\
+    \verb|keepaspectratio| & nur zusammen mit \texttt{width} und
+      \texttt{height}: passt das Bild in das Rechteck ein, ohne es zu
+      verzerren \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Gibt man nur \texttt{width} oder nur \texttt{height} an, passt sich
+die andere Richtung im selben Verhältnis an, das Bild bleibt also
+unverzerrt. Gibt man beides an, wird gestaucht, außer man hängt
+\texttt{keepaspectratio} dazu.
+
+\begin{texcode}
+\includegraphics[width=8cm,height=5cm,keepaspectratio]{bild.png}
+\end{texcode}
+
+
+
+\chapter{Tabellen}
+\label{ch:Tabellen}
+
+\section{Grundgerüst}
+\label{sec:TabGrundgeruest}
+
+Eine Tabelle besteht aus zwei Teilen: \texttt{table} ist die
+Verpackung mit \newline Beschriftung und Label, \texttt{tabular} ist der
+Inhalt.
+
+\begin{texcode}
+\begin{table}[H]
+  \centering
+  \caption{Technische Daten der Vorschubachsen}
+  \label{tab:Achsdaten}
+  \begin{tabular}{lrrl}
+    \toprule
+    Achse & Weg in mm & Vorschub in m/min & Antrieb \\
+    \midrule
+    X & 800 & 12,0 & Nema 23 \\
+    Y & 600 & 12,0 & Nema 23 \\
+    Z & 150 &  6,5 & Nema 17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{texcode}
+
+Das \texttt{lrrl} direkt nach \verb|\begin{tabular}| legt die Spalten
+fest: vier Stück, und den Spaltentypen:
+
+\begin{table}[htbp]
+  \centering
+  \caption{Spaltentypen}
+  \label{tab:Spaltentypen}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Typ & Bedeutung \\
+    \midrule
+    \texttt{l} & linksbündig, Spalte wird so breit wie ihr Inhalt \\
+    \texttt{c} & zentriert \\
+    \texttt{r} & rechtsbündig, passend für Zahlen \\
+    \texttt{p\{3cm\}} & feste Breite von 3 cm, Text bricht um,
+      Blocksatz \\
+    \texttt{X} & nimmt den gesamten Platz, der nach den anderen
+      Spalten übrig bleibt, und bricht den Text darin um. Funktioniert
+      nur in der Umgebung \texttt{tabularx}, siehe
+      Abschnitt~\ref{sec:TabUmbruch} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\newpage
+Und so sieht die Tabelle von oben gesetzt aus:
+
+\begin{table}[H]
+  \centering
+  \caption{Technische Daten der Vorschubachsen}
+  \label{tab:Achsdaten}
+  \begin{tabular}{lrrl}
+    \toprule
+    Achse & Weg in mm & Vorschub in m/min & Antrieb \\
+    \midrule
+    X & 800 & 12,0 & Nema 23 \\
+    Y & 600 & 12,0 & Nema 23 \\
+    Z & 150 &  6,5 & Nema 17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\section{Linien}
+\label{sec:TabLinien}
+
+Für Linien gibt es zwei Sätze von Befehlen.
+
+\verb|\hline| und der senkrechte Strich \texttt{|} gehören zu
+\LaTeX{} selbst. Sie zeichnen überall gleich dicke Linien und setzen
+keinen Abstand zum Text.
+
+\verb|\toprule|, \verb|\midrule| und \verb|\bottomrule| kommen
+aus dem Paket \texttt{booktabs}, das man extra lädt. Die äußeren
+Linien sind dicker als die mittlere, und jede bringt den passenden
+Abstand nach oben und unten mit. Senkrechte Linien gibt es dort
+bewusst nicht.
+
+So sieht die Standardvariante aus: senkrechte Striche als
+\texttt{|} in der Spaltendefinition, waagrechte als \verb|\hline|
+zwischen den Zeilen.
+
+\begin{texcode}
+\begin{tabular}{|l|r|}
+  \hline
+  Achse & Weg in mm \\
+  \hline
+  X & 800 \\
+  Y & 600 \\
+  \hline
+\end{tabular}
+\end{texcode}
+
+\begin{table}[H]
+  \centering
+  \caption{Dieselbe Tabelle mit Rahmen statt \texttt{booktabs}}
+  \label{tab:MitRahmen}
+  \begin{tabular}{|l|r|}
+    \hline
+    Achse & Weg in mm \\
+    \hline
+    X & 800 \\
+    Y & 600 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Vergleicht man Tabelle~\ref{tab:MitRahmen} mit
+Tabelle~\ref{tab:Achsdaten} weiter oben, sieht man den Unterschied:
+Bei der Rahmenvariante kleben die Linien am Text und sind alle gleich
+dick.
+
+Die Regel im Buchsatz lautet deshalb: keine senkrechten Linien, und
+waagrecht nur dort, wo die Tabelle inhaltlich zerfällt, also unter
+dem Kopf und an den Rändern.
+
+\subsection{Linie über einen Teil der Spalten}
+\label{sec:TabCmidrule}
+
+Stehen mehrere Spalten unter einer gemeinsamen Überschrift, soll die
+Trennlinie nur unter diesen Spalten stehen. Dafür gibt es
+\verb|\cmidrule| aus \texttt{booktabs}. Die beiden Zahlen sind die
+erste und die letzte Spalte, über die die Linie geht.
+
+\begin{texcode}
+\begin{tabular}{lrr}
+  \toprule
+  & \multicolumn{2}{c}{Vorschub in m/min} \\
+  \cmidrule{2-3}
+  Achse & Eilgang & Arbeitsgang \\
+  \midrule
+  X & 12,0 & 4,5 \\
+  Y & 12,0 & 4,5 \\
+  \bottomrule
+\end{tabular}
+\end{texcode}
+
+\begin{table}[H]
+  \centering
+  \caption{Linie nur über Spalte zwei und drei}
+  \label{tab:Cmidrule}
+  \begin{tabular}{lrr}
+    \toprule
+    & \multicolumn{2}{c}{Vorschub in m/min} \\
+    \cmidrule{2-3}
+    Achse & Eilgang & Arbeitsgang \\
+    \midrule
+    X & 12,0 & 4,5 \\
+    Y & 12,0 & 4,5 \\
+    Z &  6,5 & 2,0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Die Linie in Tabelle~\ref{tab:Cmidrule} reicht nur so weit wie die
+Überschrift darüber.
+\newpage
+\section{Umbrechender Text}
+\label{sec:TabUmbruch}
+
+Eine \texttt{l}-Spalte wird so breit wie ihr längster Eintrag, bei
+viel Text ragt die Tabelle also über den Rand. Dann nimmt man
+\texttt{tabularx}: Die Gesamtbreite gibt man vorne an, meist
+\verb|\linewidth|, und die Spalte \texttt{X} bekommt den Rest.
+
+\begin{texcode}
+\begin{tabularx}{\linewidth}{lX}
+  \toprule
+  Name & Aufgabenbereich \\
+  \midrule
+  Lindner & Mechanik, Rahmen und Führungen, Dokumentation der Konstruktion \\
+  Handler & Elektronik und Verdrahtung \\
+  \bottomrule
+\end{tabularx}
+\end{texcode}
+
+\begin{table}[H]
+  \centering
+  \caption{Aufgabenverteilung im Team}
+  \label{tab:Aufgaben}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Name & Aufgabenbereich \\
+    \midrule
+    Lindner & Mechanik, Rahmen und Führungen, Dokumentation der Konstruktion \\
+    Handler & Steuerung und Software, einen USP erfinden \\
+    Schober & Elektronik und Verdrahtung, Sponsorenbeschaffung, eMail sperren \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+\newpage
+\section{Verbundene Zellen}
+\label{sec:TabVerbunden}
+
+\verb|\multicolumn{2}{l}{Text}| fasst zwei Spalten zu einer zusammen,
+das zweite Argument ist die Ausrichtung der neuen Zelle.
+\verb|\multirow{2}{*}{Text}| macht dasselbe über zwei Zeilen, der
+Stern bedeutet \enquote{Breite automatisch}.
+
+\begin{texcode}
+\begin{tabular}{llr}
+  \toprule
+  \multicolumn{2}{l}{Baugruppe} & Preis in Euro \\
+  \midrule
+  \multirow{2}{*}{Antrieb} & Schrittmotor & 42,90 \\
+                           & Treiber      & 18,50 \\
+  \midrule
+  Spindel & ER11 & 89,00 \\
+  \midrule
+  \multicolumn{2}{l}{Summe} & 150,40 \\
+  \bottomrule
+\end{tabular}
+\end{texcode}
+
+\begin{table}[H]
+  \centering
+  \caption{Bauteilliste mit verbundenen Zellen}
+  \label{tab:Bauteile}
+  \begin{tabular}{llr}
+    \toprule
+    \multicolumn{2}{l}{Baugruppe} & Preis in Euro \\
+    \midrule
+    \multirow{2}{*}{Antrieb} & Schrittmotor & 42,90 \\
+                             & Treiber      & 18,50 \\
+    \midrule
+    Spindel & ER11 & 89,00 \\
+    \midrule
+    \multicolumn{2}{l}{Summe} & 150,40 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In den Zeilen, die zu einem \verb|\multirow| gehören, bleibt die erste
+Spalte leer, der Trenner muss aber trotzdem dastehen.
+
+\chapter{Quellcode}
+\label{ch:Code}
+
+\section{Code direkt im Dokument}
+\label{sec:CodeDirekt}
+
+Kurze Ausschnitte schreibt man in die Umgebung \texttt{lstlisting}.
+Sprache, Beschriftung und Label stehen als Optionen in der eckigen
+Klammer.
+
+\begin{texcode}
+\begin{lstlisting}[language=C,
+                   caption={Begrenzung des I-Anteils},
+                   label={lst:AntiWindup}]
+if (integral >  100.0f) integral =  100.0f;
+if (integral < -100.0f) integral = -100.0f;
+\end{lstlisting}
+\end{texcode}
+
+\begin{lstlisting}[language=C, caption={Begrenzung des I-Anteils},
+                   label={lst:AntiWindup}]
+if (integral >  100.0f) integral =  100.0f;
+if (integral < -100.0f) integral = -100.0f;
+\end{lstlisting}
+
+Code~\ref{lst:AntiWindup} zeigt die Begrenzung. Einzelne Bezeichner
+im Fließtext setzt man mit \verb|\lstinline|, zum Beispiel die
+Variable \lstinline[language=C]|integral|.
+\newpage
+Diese Optionen braucht man am häufigsten:
+
+\begin{table}[H]
+  \centering
+  \caption{Optionen für \texttt{lstlisting} und \texttt{lstinputlisting}}
+  \label{tab:CodeOptionen}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Option & Wirkung \\
+    \midrule
+    \verb|language=C| & Sprache für die Hervorhebung, etwa C, C++,
+      Python, VHDL, Matlab, bash \\
+    \verb|caption={...}| & Beschriftung, vergibt die Nummer \\
+    \verb|label={lst:...}| & Marke für \verb|\ref| \\
+    \verb|numbers=left| & Zeilennummern links, \texttt{none} schaltet
+      sie ab \\
+    \verb|firstnumber=19| & Nummerierung beginnt bei 19 statt bei 1 \\
+    \verb|firstline|, \verb|lastline| & Ausschnitt nach Zeilennummern \\
+    \verb|linerange=A-B| & Ausschnitt zwischen zwei Markern \\
+    \verb|breaklines=true| & lange Zeilen umbrechen statt über den
+      Rand ragen \\
+    \verb|frame=tb| & Linie oben und unten, \texttt{single} rundherum \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Was in der eckigen Klammer steht, gilt nur für dieses eine Listing.
+Was oben bei den Paketen im \verb|\lstset| steht, gilt für alle.
+
+
+\section{Code aus einer Datei}
+\label{sec:CodeExtern}
+
+Längerer Code wird nicht ins Dokument kopiert, sondern mit
+\verb|\lstinputlisting| aus der Quelldatei geholt.
+
+\begin{texcode}
+\lstinputlisting[language=C,
+                 caption={PI-Regler aus code/regelung.c},
+                 label={lst:Regelung}]{code/regelung.c}
+\end{texcode}
+
+\lstinputlisting[language=C,
+                 caption={PI-Regler aus \texttt{code/regelung.c}},
+                 label={lst:Regelung}]{code/regelung.c}
+
+\section{Nur einen Ausschnitt einbinden}
+\label{sec:CodeAusschnitt}
+
+Meistens braucht man nicht die ganze Datei. Dafür gibt es zwei Wege.
+
+\subsection{Nach Zeilennummern}
+\label{sec:CodeZeilen}
+
+\verb|firstline| und \verb|lastline| schneiden nach Zeilennummern
+aus. Standardmäßig beginnt die Nummerierung des Ausschnitts dann
+wieder bei 1, was verwirrt, weil die Zeile in der Quelldatei ganz
+woanders steht. Mit \verb|firstnumber| stellt man die echte Nummer
+ein.
+
+\begin{texcode}
+\lstinputlisting[language=C,
+                 firstline=15, lastline=16,
+                 firstnumber=15,
+                 caption={Mit echten Zeilennummern}]{code/regelung.c}
+\end{texcode}
+
+\lstinputlisting[language=C, firstline=15, lastline=16,
+                 firstnumber=15,
+                 caption={Ausschnitt mit echten Zeilennummern},
+                 label={lst:Zeilen}]{code/regelung.c}
+
+Code~\ref{lst:Zeilen} ist also wirklich Zeile 15 und 16 der Datei.
+Weitere Möglichkeiten: \verb|firstnumber=1| zählt wieder von vorn,
+\verb|firstnumber=last| setzt beim letzten Listing fort, wenn man
+einen Code über mehrere Blöcke verteilt.
+\newpage
+\subsection{Nach Markern}
+\label{sec:CodeMarker}
+
+Zeilennummern haben einen Haken: Fügt jemand im Programm oben eine
+Zeile ein, verschiebt sich alles, und das Dokument zeigt plötzlich
+den falschen Ausschnitt. Robuster ist es, die Stelle im Quellcode zu
+markieren und den Ausschnitt über den Namen zu holen. In der
+C-Datei stehen dafür zwei Kommentare:
+
+\begin{texcode}
+/* BEGRENZUNG_START */
+if (integral >  100.0f) integral =  100.0f;
+if (integral < -100.0f) integral = -100.0f;
+/* BEGRENZUNG_ENDE */
+\end{texcode}
+
+Die beiden Marker sind ganz normale C-Kommentare, das Programm läuft
+unverändert weiter. Eingebunden wird mit \verb|linerange|:
+
+\begin{texcode}
+\lstinputlisting[language=C,
+                 linerange=BEGRENZUNG_START-BEGRENZUNG_ENDE,
+                 firstnumber=14,
+                 caption={Ausschnitt über Marker}]{code/regelung.c}
+\end{texcode}
+
+\lstinputlisting[language=C,
+                 linerange=BEGRENZUNG_START-BEGRENZUNG_ENDE,
+                 firstnumber=14,
+                 caption={Ausschnitt über Marker geholt},
+                 label={lst:Marker}]{code/regelung.c}
+
+Code~\ref{lst:Marker} bleibt richtig, egal wie sich die Datei sonst
+verändert. Damit \texttt{listings} die Marker erkennt, braucht es
+drei Einstellungen. Sie stehen oben bei den Paketen im
+\verb|\lstset|:
+
+\begin{texcode}
+rangeprefix=/*\ ,          % womit ein Marker anfängt
+rangesuffix=\ */,          % womit er aufhört
+includerangemarker=false   % Markerzeilen selbst nicht abdrucken
+\end{texcode}
+
+
+\chapter{Minipages}
+\label{ch:Minipages}
+
+\section{Was eine Minipage ist}
+\label{sec:MpWasIst}
+
+Eine \texttt{minipage} ist eine Box mit fester Breite. Hinein kommt
+alles, was sonst auch im Text steht: Absätze, Bilder, Listings,
+Tabellen.
+
+\begin{texcode}
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{Erste Box, steht links}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{Zweite Box, steht rechts}
+\end{minipage}
+\end{texcode}
+
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{Erste Box, steht links}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{Zweite Box, steht rechts}
+\end{minipage}
+
+Die Reihenfolge im Quelltext entscheidet über links und rechts. Zwei
+Dinge sind dabei Pflicht: das Prozentzeichen hinter
+\verb|\end{minipage}| und keine Leerzeile zwischen den Boxen. Beides
+würde sonst einen Absatz erzeugen und die zweite Box nach unten
+schieben.
+
+\section{Breite}
+\label{sec:MpBreite}
+
+Die Zahl in der geschweiften Klammer ist die Breite. Zusammen müssen
+alle Boxen einer Zeile unter \verb|\textwidth| bleiben.
+
+Die Boxen füllen die Zeile nicht von selbst aus. Zwei schmale Boxen
+stehen einfach links:
+
+\begin{texcode}
+\begin{minipage}{0.2\textwidth}\fbox{Box A}\end{minipage}%
+\begin{minipage}{0.2\textwidth}\fbox{Box B}\end{minipage}
+\end{texcode}
+
+\begin{minipage}{0.2\textwidth}\fbox{Box A}\end{minipage}%
+\begin{minipage}{0.2\textwidth}\fbox{Box B}\end{minipage}
+
+Mit \verb|\hfill| dazwischen rücken sie an die Ränder:
+
+\begin{texcode}
+\begin{minipage}{0.2\textwidth}\fbox{Box A}\end{minipage}%
+\hfill
+\begin{minipage}{0.2\textwidth}\fbox{Box B}\end{minipage}
+\end{texcode}
+
+\begin{minipage}{0.2\textwidth}\fbox{Box A}\end{minipage}%
+\hfill
+\begin{minipage}{0.2\textwidth}\fbox{Box B}\end{minipage}
+
+\begin{table}[H]
+  \centering
+  \caption{Waagrechte Anordnung}
+  \label{tab:MpPosition}
+  \begin{tabularx}{\linewidth}{llX}
+    \toprule
+    Befehl & steht & Wirkung \\
+    \midrule
+    \verb|\hfill| & zwischen den Boxen & schiebt sie an die Ränder \\
+    \verb|\hspace{1cm}| & zwischen den Boxen & fester Abstand \\
+    \verb|\centering| & vor den Boxen & stellt die Gruppe mittig \\
+    \verb|\noindent| & vor der ersten Box & verhindert die
+      Einrückung am Absatzanfang \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Drei oder mehr Boxen nebeneinander gehen genauso, bei drei zum
+Beispiel je \verb|0.3\textwidth|.
+
+\section{Ausrichtung}
+\label{sec:MpAusrichtung}
+
+Der Buchstabe in der eckigen Klammer legt fest, auf welcher Höhe die
+Boxen nebeneinander sitzen. Sichtbar wird das nur, wenn sie
+unterschiedlich hoch sind. Links steht jeweils eine hohe Box, rechts
+eine niedrige:
+
+\begin{texcode}
+\begin{minipage}[t]{0.45\textwidth} ... \end{minipage}
+\end{texcode}
+
+\begin{minipage}[t]{0.45\textwidth}
+  \fbox{\parbox{0.9\linewidth}{\texttt{[t]} oben\\ zweite Zeile\\
+    dritte Zeile}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \fbox{niedrige Box}
+\end{minipage}
+
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{\parbox{0.9\linewidth}{\texttt{[c]} mittig\\ zweite Zeile\\
+    dritte Zeile}}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.45\textwidth}
+  \fbox{niedrige Box}
+\end{minipage}
+
+\begin{minipage}[b]{0.45\textwidth}
+  \fbox{\parbox{0.9\linewidth}{\texttt{[b]} unten\\ zweite Zeile\\
+    dritte Zeile}}
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.45\textwidth}
+  \fbox{niedrige Box}
+\end{minipage}
+
+Bei \texttt{[t]} liegen die ersten Zeilen auf einer Höhe, bei
+\texttt{[b]} die letzten, bei \texttt{[c]} die Mitten.
+\texttt{[c]} ist der Standard, wenn man nichts angibt.
+
+Davon zu trennen ist die Ausrichtung \emph{innerhalb} der Box:
+\verb|\centering| zentriert ihren Inhalt, \verb|\raggedright| stellt
+ihn auf Flattersatz. Flattersatz heißt, der Text wird nicht bis zum
+rechten Rand gedehnt. In schmalen Boxen ist das besser lesbar, weil
+sonst große Lücken zwischen den Wörtern entstehen.
+
+\section{Beschriftung}
+\label{sec:MpGleitobjekt}
+
+Eine Abbildung bekommt ihre Nummer normalerweise von
+\verb|\caption|, und das funktioniert nur innerhalb von
+\texttt{figure} oder \texttt{table}. Diese beiden Umgebungen sind
+Gleitobjekte, also Blöcke, die \LaTeX{} verschieben darf, siehe
+Abschnitt~\ref{sec:AbbPlatzierung}. In einer Minipage darf kein
+Gleitobjekt stehen, denn die Box steht fest in ihrer Zeile und kann
+nirgendwohin rutschen.
+
+Dieser Code bricht deshalb beim Kompilieren ab:
+
+\begin{texcode}
+\begin{minipage}{0.4\textwidth}
+  \includegraphics[width=\textwidth]{schema.png}
+  \caption{Signalweg}              % FALSCH
+\end{minipage}
+\end{texcode}
+
+Die Meldung dazu lautet \enquote{! LaTeX Error: \textbackslash
+caption outside float}.
+
+Richtig ist \verb|\captionof| aus dem Paket \texttt{caption}:
+
+\begin{texcode}
+\begin{minipage}{0.4\textwidth}
+  \includegraphics[width=\textwidth]{schema.png}
+  \captionof{figure}{Signalweg}    % RICHTIG
+  \label{fig:Signalweg}
+\end{minipage}
+\end{texcode}
+
+In die erste Klammer kommt \texttt{figure} bei einem Bild oder
+\texttt{table} bei einer Tabelle, in die zweite der
+Beschriftungstext. Gezählt wird ganz normal weiter, das Bild heißt
+also zum Beispiel \enquote{Abbildung 4.1}.
+
+\section{Text und Abbildung nebeneinander}
+\label{sec:MpTextBild}
+
+\begin{texcode}
+\begin{minipage}[c]{0.56\textwidth}
+  Links der Text, rechts das Bild. Beides bleibt dadurch
+  garantiert auf derselben Seite.
+  Abbildung~\ref{fig:MpSchema} zeigt den Signalweg.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{schema.png}
+  \captionof{figure}{Signalweg}
+  \label{fig:MpSchema}
+\end{minipage}
+\end{texcode}
+
+\begin{minipage}[c]{0.56\textwidth}
+  Links der Text, rechts das Bild. Beides bleibt dadurch garantiert
+  auf derselben Seite. Abbildung~\ref{fig:MpSchema} zeigt den
+  Signalweg von der Steuerung zum Schrittmotor.
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{schema.png}
+  \captionof{figure}{Signalweg}
+  \label{fig:MpSchema}
+\end{minipage}
+\newpage
+\section{Code und Text nebeneinander}
+\label{sec:MpCodeText}
+
+Hier steht links ein Listing und rechts die Erklärung dazu.
+
+Bei Bildern braucht es in der Minipage \verb|\captionof|, weil
+\verb|\caption| dort nicht funktioniert. Bei Listings ist das nicht
+nötig: Die Beschriftung wird nicht mit einem eigenen Befehl gesetzt,
+sondern als Option \texttt{caption} in die eckige Klammer
+geschrieben. \texttt{listings} bringt seine Nummerierung selbst mit
+und ist auf kein Gleitobjekt angewiesen.
+
+\begin{texcode}
+\begin{minipage}[c]{0.55\textwidth}
+  \lstinputlisting[language=Python,
+                   firstline=4, lastline=9,
+                   firstnumber=4,
+                   caption={Messdaten einlesen},
+                   label={lst:MpEinlesen}]{code/auswertung.py}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+  Code~\ref{lst:MpEinlesen} liest die Messwerte
+  aus der CSV-Datei ein.
+\end{minipage}
+\end{texcode}
+
+\begin{minipage}[c]{0.55\textwidth}
+  \lstinputlisting[language=Python, firstline=4, lastline=9,
+                   firstnumber=4,
+                   caption={Messdaten einlesen},
+                   label={lst:MpEinlesen}]{code/auswertung.py}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.40\textwidth}
+  Code~\ref{lst:MpEinlesen} liest die Messwerte spaltenweise aus der
+  CSV-Datei ein.
+\end{minipage}
+\newpage
+\section{Zwei Abbildungen nebeneinander}
+\label{sec:MpZweiBilder}
+
+Für zwei Bilder nebeneinander gibt es zwei Wege, und sie bedeuten
+inhaltlich etwas anderes:
+
+\begin{itemize}
+  \item \texttt{subfigure} aus dem Paket \texttt{subcaption}: beide
+        Bilder gehören zu \emph{einer} Abbildung und bekommen die
+        Teilnummern (a) und (b). Richtig, wenn die Bilder zusammen
+        eine Aussage ergeben, etwa dasselbe Bauteil vorher und
+        nachher.
+  \item zwei Minipages mit je einem \verb|\captionof|: zwei
+        \emph{eigenständige} Abbildungen mit eigener Nummer, die
+        zufällig nebeneinander stehen, weil jedes für sich schmal
+        genug ist. Richtig, wenn die Bilder inhaltlich nichts
+        miteinander zu tun haben und im Text einzeln besprochen
+        werden.
+\end{itemize}
+
+\begin{texcode}
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{sprungantwort.png}
+  \captionof{figure}{Regelverhalten}
+  \label{fig:MpRegelung}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{kosten.png}
+  \captionof{figure}{Kosten der Baugruppen}
+  \label{fig:MpKosten}
+\end{minipage}
+\end{texcode}
+
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{sprungantwort.png}
+  \captionof{figure}{Regelverhalten}
+  \label{fig:MpRegelung}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{kosten.png}
+  \captionof{figure}{Kosten der Baugruppen}
+  \label{fig:MpKosten}
+\end{minipage}
+
+Abbildung~\ref{fig:MpRegelung} und Abbildung~\ref{fig:MpKosten} haben
+eigene Nummern, obwohl sie in einer Zeile stehen. Zum Vergleich die
+Variante mit \texttt{subfigure}:
+\newpage
+\begin{texcode}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sprungantwort.png}
+    \caption{Regelverhalten}
+    \label{fig:SubRegelung}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{kosten.png}
+    \caption{Kosten}
+    \label{fig:SubKosten}
+  \end{subfigure}
+  \caption{Beide Bilder als eine Abbildung}
+  \label{fig:SubBeide}
+\end{figure}
+\end{texcode}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{sprungantwort.png}
+    \caption{Regelverhalten}
+    \label{fig:SubRegelung}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{kosten.png}
+    \caption{Kosten}
+    \label{fig:SubKosten}
+  \end{subfigure}
+  \caption{Beide Bilder als eine Abbildung}
+  \label{fig:SubBeide}
+\end{figure}
+
 
 \end{document}

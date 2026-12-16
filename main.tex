@@ -767,49 +767,53 @@ Beispiel je \verb|0.3\textwidth|.
 
 Der Buchstabe in der eckigen Klammer legt fest, auf welcher Höhe die
 Boxen nebeneinander sitzen. Sichtbar wird das nur, wenn sie
-unterschiedlich hoch sind. Links steht jeweils eine hohe Box, rechts
-eine niedrige:
+unterschiedlich hoch sind. Links steht jeweils eine dreizeilige Box,
+rechts eine einzeilige:
 
 \begin{texcode}
-\begin{minipage}[t]{0.45\textwidth} ... \end{minipage}
+\begin{minipage}[t]{0.45\textwidth}
+  \fbox{\parbox[t]{0.9\linewidth}{erste Zeile\\
+        zweite Zeile\\ dritte Zeile}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \fbox{t Box}
+\end{minipage}
 \end{texcode}
 
 \begin{minipage}[t]{0.45\textwidth}
-  \fbox{\parbox{0.9\linewidth}{\texttt{[t]} oben\\ zweite Zeile\\
-    dritte Zeile}}
+  \fbox{\parbox[t]{0.9\linewidth}{erste Zeile\\
+        zweite Zeile\\ dritte Zeile}}
 \end{minipage}%
 \hfill
 \begin{minipage}[t]{0.45\textwidth}
-  \fbox{niedrige Box}
+  \fbox{t Box}
 \end{minipage}
 
+\vspace{1em}
+
 \begin{minipage}[c]{0.45\textwidth}
-  \fbox{\parbox{0.9\linewidth}{\texttt{[c]} mittig\\ zweite Zeile\\
-    dritte Zeile}}
+  \fbox{\parbox[c]{0.9\linewidth}{erste Zeile\\
+        zweite Zeile\\ dritte Zeile}}
 \end{minipage}%
 \hfill
 \begin{minipage}[c]{0.45\textwidth}
-  \fbox{niedrige Box}
+  \fbox{c Box}
 \end{minipage}
 
+\vspace{1em}
+
 \begin{minipage}[b]{0.45\textwidth}
-  \fbox{\parbox{0.9\linewidth}{\texttt{[b]} unten\\ zweite Zeile\\
-    dritte Zeile}}
+  \fbox{\parbox[b]{0.9\linewidth}{erste Zeile\\
+        zweite Zeile\\ dritte Zeile}}
 \end{minipage}%
 \hfill
 \begin{minipage}[b]{0.45\textwidth}
-  \fbox{niedrige Box}
+  \fbox{b Box}
 \end{minipage}
 
-Bei \texttt{[t]} liegen die ersten Zeilen auf einer Höhe, bei
-\texttt{[b]} die letzten, bei \texttt{[c]} die Mitten.
-\texttt{[c]} ist der Standard, wenn man nichts angibt.
+\vspace{1em}
 
-Davon zu trennen ist die Ausrichtung \emph{innerhalb} der Box:
-\verb|\centering| zentriert ihren Inhalt, \verb|\raggedright| stellt
-ihn auf Flattersatz. Flattersatz heißt, der Text wird nicht bis zum
-rechten Rand gedehnt. In schmalen Boxen ist das besser lesbar, weil
-sonst große Lücken zwischen den Wörtern entstehen.
 
 \section{Beschriftung}
 \label{sec:MpGleitobjekt}
@@ -848,7 +852,7 @@ In die erste Klammer kommt \texttt{figure} bei einem Bild oder
 \texttt{table} bei einer Tabelle, in die zweite der
 Beschriftungstext. Gezählt wird ganz normal weiter, das Bild heißt
 also zum Beispiel \enquote{Abbildung 4.1}.
-
+\newpage
 \section{Text und Abbildung nebeneinander}
 \label{sec:MpTextBild}
 
